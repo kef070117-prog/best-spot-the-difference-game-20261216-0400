@@ -25,10 +25,8 @@
     setupLevel(1, ['flag','moon','crate'], 41, 860, 1, 1);
     setMessage('Level 2: Harbor Dusk. 2 differences remain.', 'info');
   } else if (shot === 'cafe') {
-    setupLevel(2, ['lamp','cake','poster','clock','cup'], 29, 1960, 2, 0);
-    state.mode = 'won';
-    setMessage('All scenes cleared. 15/15 found.', 'good');
-    showOverlay('All scenes cleared!', 'You found all 15 differences across 3 levels. Final score: 1960.', 'Play again', 'Victory');
+    setupLevel(2, ['lamp','cake','poster'], 33, 1460, 1, 1);
+    setMessage('Level 3: Moonlit Cafe. 2 differences remain.', 'info');
   } else if (shot === 'title') {
     setupLevel(0, [], LEVEL_TIME[0], 0, 0, HINTS);
     setMessage('Triptych Hunt: 3 scenes, 15 differences. Click either picture.', 'info');
