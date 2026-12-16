@@ -255,3 +255,4 @@ if (applyShot(state, { LEVELS, LEVEL_TIME, HINTS, render, syncHud, clearMarks, a
   startGame();
 }
 requestAnimationFrame(loop);
+
