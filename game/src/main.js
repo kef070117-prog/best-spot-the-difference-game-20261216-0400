@@ -9,6 +9,7 @@ const rightCtx = right.getContext('2d');
 const marksLeft = document.getElementById('marksLeft');
 const marksRight = document.getElementById('marksRight');
 const foundEl = document.getElementById('found');
+const remainingEl = document.getElementById('remaining');
 const timeEl = document.getElementById('time');
 const hintsEl = document.getElementById('hints');
 const scoreEl = document.getElementById('score');
@@ -66,12 +67,14 @@ function clearMarks() { marksLeft.innerHTML = ''; marksRight.innerHTML = ''; }
 
 function syncHud() {
   const level = currentLevel();
+  const remain = level.differences.length - state.found.size;
   foundEl.textContent = state.found.size + '/' + level.differences.length;
+  remainingEl.textContent = String(remain);
   timeEl.textContent = fmtTime(state.timeLeft);
   hintsEl.textContent = String(state.hintsLeft);
   scoreEl.textContent = String(state.score);
   levelEl.textContent = (state.levelIndex + 1) + '/' + LEVELS.length;
-  sceneNameEl.textContent = 'Level ' + (state.levelIndex + 1) + ': ' + level.name;
+  sceneNameEl.textContent = 'Level ' + (state.levelIndex + 1) + ': ' + level.name + ' • ' + remain + ' left';
   leftNoteEl.textContent = level.note;
   rightNoteEl.textContent = 'Find what changed';
   hintBtn.textContent = 'Hint (' + state.hintsLeft + ')';
